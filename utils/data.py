@@ -1,31 +1,55 @@
 import pandas as pd
 import streamlit as st
+from pathlib import Path
+from config import (
+    CLEANED_ENROLMENT_PATH,
+    CLEANED_DEMOGRAPHIC_PATH,
+    CLEANED_BIOMETRIC_PATH,
+    FORECAST_ENROLMENT_PATH,
+    FORECAST_DEMOGRAPHIC_PATH,
+    FORECAST_BIOMETRIC_PATH,
+    ANOMALY_ENROLMENT_PATH,
+    ANOMALY_DEMOGRAPHIC_PATH,
+    ANOMALY_BIOMETRIC_PATH,
+)
+
+
+def _read_csv_safe(path: str, label: str) -> pd.DataFrame:
+    p = Path(path)
+    if not p.exists():
+        st.error(f"Missing file: {label} at '{path}'. Please ensure the dataset exists.")
+        st.stop()
+    try:
+        return pd.read_csv(path)
+    except Exception as e:
+        st.error(f"Failed to read {label}: {e}")
+        st.stop()
 
 
 @st.cache_data(show_spinner=False)
 def load_cleaned_data():
     return (
-        pd.read_csv("data/cleaned data/enrolment_cleaned.csv"),
-        pd.read_csv("data/cleaned data/demographic_cleaned.csv"),
-        pd.read_csv("data/cleaned data/biometric_cleaned.csv"),
+        _read_csv_safe(CLEANED_ENROLMENT_PATH, "Cleaned Enrolment"),
+        _read_csv_safe(CLEANED_DEMOGRAPHIC_PATH, "Cleaned Demographic"),
+        _read_csv_safe(CLEANED_BIOMETRIC_PATH, "Cleaned Biometric"),
     )
 
 
 @st.cache_data(show_spinner=False)
 def load_forecast_data():
     return (
-        pd.read_csv("data/ml predictions/state_wise_enrolment_forecast_2026.csv"),
-        pd.read_csv("data/ml predictions/state_wise_demographic_forecast_2026.csv"),
-        pd.read_csv("data/ml predictions/state_wise_biometric_forecast_2026.csv"),
+        _read_csv_safe(FORECAST_ENROLMENT_PATH, "Forecast Enrolment"),
+        _read_csv_safe(FORECAST_DEMOGRAPHIC_PATH, "Forecast Demographic"),
+        _read_csv_safe(FORECAST_BIOMETRIC_PATH, "Forecast Biometric"),
     )
 
 
 @st.cache_data(show_spinner=False)
 def load_anomaly_data():
     return (
-        pd.read_csv("data/anomaly data/enrolment_anomalies_scored.csv"),
-        pd.read_csv("data/anomaly data/demographic_anomalies_scored.csv"),
-        pd.read_csv("data/anomaly data/biometric_anomalies_scored.csv"),
+        _read_csv_safe(ANOMALY_ENROLMENT_PATH, "Anomaly Enrolment"),
+        _read_csv_safe(ANOMALY_DEMOGRAPHIC_PATH, "Anomaly Demographic"),
+        _read_csv_safe(ANOMALY_BIOMETRIC_PATH, "Anomaly Biometric"),
     )
 
 

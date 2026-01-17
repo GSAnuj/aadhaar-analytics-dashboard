@@ -1,4 +1,5 @@
 import plotly.express as px
+from config import COLOR_ENROLMENT, COLOR_DEMOGRAPHIC, COLOR_BIOMETRIC
 
 
 def make_choropleth(df_map, geojson, location_col, feature_key, map_level: str):
@@ -37,8 +38,8 @@ def make_forecast_line(trend_df, month_col: str, data_type: str, state_name: str
         title=f"{data_type} Demand Forecast (2026) — {state_name}",
     )
     fig_trend.update_traces(
-        line=dict(color="#F1C40F", width=3),
-        marker=dict(size=8, color="#F1C40F"),
+        line=dict(color=COLOR_ENROLMENT, width=3),
+        marker=dict(size=8, color=COLOR_ENROLMENT),
         fill="tozeroy",
         fillcolor="rgba(241, 196, 15, 0.2)",
     )
@@ -62,9 +63,9 @@ def make_donut(donut_data):
         hole=0.55,
         color="Type",
         color_discrete_map={
-            "Enrolment": "#f1c40f",
-            "Demographic": "#e67e22",
-            "Biometric": "#c0392b",
+            "Enrolment": COLOR_ENROLMENT,
+            "Demographic": COLOR_DEMOGRAPHIC,
+            "Biometric": COLOR_BIOMETRIC,
         },
     )
     fig.update_traces(textinfo="percent+label", textposition="auto")
@@ -80,9 +81,9 @@ def make_severity_pie(sev_counts):
         hole=0.55,
         color="Severity",
         color_discrete_map={
-            "Critical": "#c0392b",
-            "High": "#e67e22",
-            "Moderate": "#f1c40f",
+            "Critical": COLOR_BIOMETRIC,
+            "High": COLOR_DEMOGRAPHIC,
+            "Moderate": COLOR_ENROLMENT,
         },
     )
     fig2.update_traces(textinfo="percent+label", textposition="auto")

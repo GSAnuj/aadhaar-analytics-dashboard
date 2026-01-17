@@ -28,21 +28,13 @@ from components.charts import (
 )
 
 
+from config import STYLE_BASE
+from utils.style import inject_base_css, inject_dark_df_css
+
+
 def render_dashboard():
     # Minimal styling for scroll
-    st.markdown(
-        """
-        <style>
-        .block-container {
-            padding-top: 1rem;
-            padding-bottom: 2rem;
-            max-height: none;
-            overflow-y: auto;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
+    inject_base_css()
 
     st.title("Aadhaar Lifecycle Analytics & Planning Dashboard")
 
@@ -196,14 +188,7 @@ def render_dashboard():
 
     with stress_left:
         st.subheader("Potential Anomalies")
-        st.markdown(
-            """
-            <style>
-            div[data-testid="stDataFrame"] { color: inherit; }
-            </style>
-            """,
-            unsafe_allow_html=True,
-        )
+        inject_dark_df_css()
 
         anomaly_df = insight_df.copy()
 
