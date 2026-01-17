@@ -30,10 +30,14 @@ def make_choropleth(df_map, geojson, location_col, feature_key, map_level: str):
 
 
 def make_forecast_line(trend_df, month_col: str, data_type: str, state_name: str):
+    # Rename column for better readability
+    trend_df_copy = trend_df.copy()
+    trend_df_copy["Total Predicted Demand"] = trend_df_copy["Total_Predicted_Demand"]
+    
     fig_trend = px.line(
-        trend_df,
+        trend_df_copy,
         x=month_col,
-        y="Total_Predicted_Demand",
+        y="Total Predicted Demand",
         markers=True,
         title=f"{data_type} Demand Forecast (2026) — {state_name}",
     )
@@ -42,12 +46,14 @@ def make_forecast_line(trend_df, month_col: str, data_type: str, state_name: str
         marker=dict(size=8, color=COLOR_ENROLMENT),
         fill="tozeroy",
         fillcolor="rgba(241, 196, 15, 0.2)",
+        hovertemplate="<b>%{x}</b><br>Total Predicted Demand: %{y:,.0f}<extra></extra>",
     )
     fig_trend.update_layout(
         height=420,
         margin=dict(l=0, r=0, t=40, b=0),
         xaxis_title="Month",
         yaxis_title="Predicted Demand",
+        yaxis=dict(tickformat=","),
         template="plotly_dark",
         font=dict(color="white"),
         hovermode="x unified",

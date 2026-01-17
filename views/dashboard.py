@@ -61,7 +61,7 @@ def render_dashboard():
     STATE_COL_FORECAST = find_column(enrolment_forecast_df, ["state"]) or state_col
     MONTH_COL = find_column(enrolment_forecast_df, ["month", "date"]) or "month"
 
-    # KPIs & Globals
+    # KPIs and Global Metrics
     kpis = compute_kpis(
         enrolment_cleaned_df,
         demographic_cleaned_df,
@@ -85,7 +85,7 @@ def render_dashboard():
 
     st.divider()
 
-    # Map & Forecast
+    # Map & Forecast layout
     left, right = st.columns([1.3, 1])
 
     with left:
@@ -125,7 +125,7 @@ def render_dashboard():
         st.subheader("Demand Trend & Forecast")
         all_states = sorted(enrolment_forecast_df[STATE_COL_FORECAST].unique())
         selected_state_forecast = st.selectbox(
-            "Select State", all_states, key="state_forecast_selector"
+            "Select State", ["All"] + all_states, key="state_forecast_selector"
         )
         trend_data_type = st.radio(
             "Select Data Type", ["Enrolment", "Demographic", "Biometric"], horizontal=True, key="forecast_data_type"
@@ -138,7 +138,9 @@ def render_dashboard():
         else:
             trend_df = biometric_forecast_df.copy()
 
-        trend_df = trend_df[trend_df[STATE_COL_FORECAST] == selected_state_forecast]
+        if selected_state_forecast != "All":
+            trend_df = trend_df[trend_df[STATE_COL_FORECAST] == selected_state_forecast]
+        
         prediction_cols = [c for c in trend_df.columns if "predicted" in c.lower()]
 
         if prediction_cols:
@@ -147,7 +149,7 @@ def render_dashboard():
             fig_trend = make_forecast_line(trend_df, MONTH_COL, trend_data_type, selected_state_forecast)
             st.plotly_chart(fig_trend, use_container_width=True, config={"displayModeBar": False})
 
-    # Sidebar filters
+    # Sidebar filters for insights
     st.sidebar.header("Detailed Insights Filters")
     all_states = sorted(enrolment_cleaned_df[state_col].dropna().unique())
     selected_state = st.sidebar.selectbox("Select State", ["All"] + all_states)
@@ -166,7 +168,7 @@ def render_dashboard():
 
     selected_data_type = st.sidebar.radio("Select Data Type", ["Enrolment", "Demographic", "Biometric"])
 
-    # Filtered insight data
+    # Filtered insight data 
     if selected_data_type == "Enrolment":
         insight_df = enrolment_cleaned_df.copy()
     elif selected_data_type == "Demographic":
@@ -183,7 +185,7 @@ def render_dashboard():
 
     st.divider()
 
-    # Anomalies + Insights
+    # Anomalies + Insights layout 
     stress_left, stress_right = st.columns([1.3, 1])
 
     with stress_left:
@@ -230,7 +232,7 @@ def render_dashboard():
                     )
                     anomalies.rename(columns={group_col: level_label}, inplace=True)
                     display_df = anomalies[[level_label, "Change (%)", "Status"]]
-                    st.dataframe(display_df, use_container_width=True, height=210, hide_index=True)
+                    st.dataframe(display_df, use_container_width=True, height=213, hide_index=True)
                 else:
                     st.info("Insufficient variation in data for anomaly detection.")
             except Exception:
@@ -245,17 +247,17 @@ def render_dashboard():
             recommendations = []
             if selected_data_type == "Biometric":
                 recommendations += [
-                    f"Deploy additional biometric kits in high-stress {level_label.lower()}s such as **{affected[0]}**.",
+                    f"Deploy additional biometric kits in high-stress {level_label.lower()}s such as <b>{affected[0]}</b>.",
                     "Conduct biometric device audits in flagged regions.",
                 ]
             elif selected_data_type == "Demographic":
                 recommendations += [
-                    f"Initiate focused demographic correction drives in regions like **{affected[0]}**.",
+                    f"Initiate focused demographic correction drives in regions like <b>{affected[0]}</b>.",
                     "Strengthen document validation workflows.",
                 ]
             else:
                 recommendations += [
-                    f"Plan targeted enrolment camps in high-growth centres such as **{affected[0]}**.",
+                    f"Plan targeted enrolment camps in high-growth centres such as <b>{affected[0]}</b>.",
                     "Reallocate staff capacity to handle enrolment surges.",
                 ]
             recommendations += [

@@ -1,6 +1,6 @@
 # Central configuration for paths, constants, and UI styles
 
-# Page metadata
+# Page title and layout
 PAGE_TITLE = "Aadhaar Lifecycle Analytics & Planning Dashboard"
 PAGE_LAYOUT = "wide"
 
@@ -41,7 +41,7 @@ STYLE_DF_DARK_SUPPORT = """
 </style>
 """
 
-# Plot color configuration
+# Color theme constants
 COLOR_ENROLMENT = "#f1c40f"
 COLOR_DEMOGRAPHIC = "#e67e22"
 COLOR_BIOMETRIC = "#c0392b"
