@@ -130,6 +130,36 @@ Note: The app includes friendly checks that display clear errors if files are mi
 - Frontend: visuals + UX polish
 - Ops: deployment + demo readiness
 
+## Collaborators
+
+<p align="left">
+  <a href="https://github.com/abhijeetd05">
+    <img src="https://github.com/abhijeetd05.png"
+        width="60"
+    />
+  </a>
+  <a href="https://github.com/sk08082004">
+    <img src="https://github.com/sk08082004.png" width="60" />
+  </a>
+  <a href="https://github.com/Aanandvyas">
+    <img src="https://github.com/Aanandvyas.png" width="60" />
+  </a>
+  <a href="https://github.com/GSAnuj">
+    <img src="https://github.com/GSAnuj.png" width="60" />
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/abhijeetd05" style="text-decoration:none; color:inherit;">Abhijeet Dhanotiya</a> •
+  <a href="https://github.com/sk08082004" style="text-decoration:none; color:inherit;">Sunny Kumar</a> •
+  <a href="https://github.com/Aanandvyas" style="text-decoration:none; color:inherit;">Aanand Vyas</a> •
+  <a href="https://github.com/GSAnuj" style="text-decoration:none; color:inherit;">Anuj Gupta</a>
+
+</p>
+
+— Initial development & maintenance.
+
+
 ##  License & Data
 This is a hackathon project. Data sources are assumed to be public, anonymised, or synthetic for demo purposes. Validate any sensitive data before use.
 
