@@ -1,6 +1,6 @@
 # Aadhaar Lifecycle Analytics & Planning Dashboard
 
-A single‑page Streamlit app that turns raw Aadhaar lifecycle data (enrolment, demographic updates, biometric updates) into actionable insights for planning, capacity allocation, and anomaly detection. Built to shine in a hackathon: fast to set up, easy to demo, and ready for judges.
+A single‑page Streamlit app that turns raw Aadhaar lifecycle data (enrolment, demographic updates, biometric updates) into actionable insights for planning, capacity allocation, and anomaly detection.
 
 ##  Elevator Pitch
 Public service teams struggle to quickly spot demand surges and operational stress. This dashboard provides:
