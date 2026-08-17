@@ -14,7 +14,7 @@ Public service teams struggle to quickly spot demand surges and operational stre
 - Enable data‑driven planning of enrolment camps and correction drives
 - Give leadership a clear, beautiful view of where the system needs support
 
-##  Quick Start (Hackathon Demo)
+##  Quick Start 
 
 ### Prerequisites
 - Python 3.10+
