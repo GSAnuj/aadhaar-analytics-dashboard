@@ -92,44 +92,6 @@ Note: The app includes friendly checks that display clear errors if files are mi
 - Forecasts: per‑state demand totals by month
 - Anomalies: z‑score based ranking with concise recommendations
 
-##  Tech Stack
-- Streamlit (UI)
-- Pandas (ETL/aggregations)
-- Plotly Express (visuals)
-- GeoJSON (maps)
-
-##  Demo Script (5–7 minutes)
-1. Open app and show KPIs (top of the page)
-2. Switch Map Level (State ↔ District) and hover for details
-3. Pick a State and show 2026 demand forecast (line chart)
-4. Use sidebar filters to focus on one district/pincode
-5. Show anomalies and read the auto‑generated recommendations
-6. Close with daily trend by age groups and planning takeaways
-
-##  Judging Criteria Mapping
-- Impact: Clear insights that drive operational planning
-- Usability: Single‑page UI, minimal steps to run
-- Technical Depth: Forecasting + anomaly detection + caching
-- Design: Clean visuals, consistent colors, responsive layout
-
-##  Roadmap (Stretch Goals)
-- Live data connector (batch refresh or API)
-- Deeper forecasting (per district, seasonal adjustments)
-- Resource optimisation recommendations (staffing/device reallocation)
-- Export reports to PDF/CSV
-
-##  Contributing (Hackathon Mode)
-- Keep PRs small and focused
-- Follow module boundaries (views/components/utils)
-- Prefer config‑driven changes over hard‑coded paths/colors
-- Add quick notes in PR descriptions: goal, change, screenshot
-
-##  Team Roles (Example)
-- Data: cleaning + validation
-- ML: forecasting enhancements
-- Frontend: visuals + UX polish
-- Ops: deployment + demo readiness
-
 ## Collaborators
 
 <p align="left">
